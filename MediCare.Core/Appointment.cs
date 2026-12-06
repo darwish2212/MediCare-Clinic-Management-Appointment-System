@@ -10,6 +10,8 @@ public class Appointment
 {
     public int Id { get; set; }
 
+    [System.ComponentModel.DataAnnotations.Required]
+    [System.ComponentModel.DataAnnotations.MaxLength(450)]
     public string PatientId { get; set; } = string.Empty;
     public int TimeslotId { get; set; }
     public Timeslot Timeslot { get; set; } = null!;

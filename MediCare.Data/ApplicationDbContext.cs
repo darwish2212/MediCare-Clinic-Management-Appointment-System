@@ -64,9 +64,28 @@ namespace MediCare.Data
                 .OnDelete(DeleteBehavior.Restrict);
 
             builder.Entity<Appointment>()
+                .HasOne<IdentityUser>()
+                .WithMany()
+                .HasForeignKey(appointment => appointment.PatientId)
+                .OnDelete(DeleteBehavior.Restrict);
+
+            builder.Entity<Appointment>()
                 .HasIndex(appointment => appointment.TimeslotId)
                 .IsUnique()
                 .HasFilter("[Status] = 0");
+
+            builder.Entity<PatientPrescription>()
+                .HasOne<IdentityUser>().WithMany().HasForeignKey(record => record.PatientId)
+                .OnDelete(DeleteBehavior.Restrict);
+            builder.Entity<PatientAllergy>()
+                .HasOne<IdentityUser>().WithMany().HasForeignKey(record => record.PatientId)
+                .OnDelete(DeleteBehavior.Restrict);
+            builder.Entity<PatientDiagnosis>()
+                .HasOne<IdentityUser>().WithMany().HasForeignKey(record => record.PatientId)
+                .OnDelete(DeleteBehavior.Restrict);
+            builder.Entity<PatientLabRecord>()
+                .HasOne<IdentityUser>().WithMany().HasForeignKey(record => record.PatientId)
+                .OnDelete(DeleteBehavior.Restrict);
 
             builder.Entity<PatientPrescription>().HasIndex(record => new { record.PatientId, record.PrescribedAt });
             builder.Entity<PatientAllergy>().HasIndex(record => new { record.PatientId, record.RecordedAt });
