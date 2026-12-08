@@ -1,0 +1,103 @@
+@model MediCare.Web.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Sign In";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
+            <div class="card-modern p-4 p-md-5 shadow-lg border-0">
+                <div class="text-center mb-4">
+                    <div class="stat-icon bg-primary bg-opacity-10 text-primary mx-auto mb-3 rounded-circle" style="width: 60px; height: 60px; display: flex; align-items: center; justify-content: center;">
+                        <i class="bi bi-person-circle fs-2"></i>
+                    </div>
+                    <h3 class="fw-bold">Sign In to MediCare</h3>
+                    <p class="text-muted small">Access your multi-tenant portal or patient account</p>
+                </div>
+
+                <form asp-action="Login" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="ReturnUrl" />
+
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                    <div class="mb-3">
+                        <label asp-for="Email" class="form-label fw-semibold small text-muted">Email Address</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-envelope"></i></span>
+                            <input asp-for="Email" class="form-control border-start-0" placeholder="name@clinic.com" />
+                        </div>
+                        <span asp-validation-for="Email" class="text-danger small"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label asp-for="Password" class="form-label fw-semibold small text-muted">Password</label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-light border-end-0"><i class="bi bi-lock"></i></span>
+                            <input asp-for="Password" class="form-control border-start-0" placeholder="••••••••" />
+                        </div>
+                        <span asp-validation-for="Password" class="text-danger small"></span>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <div class="form-check">
+                            <input asp-for="RememberMe" class="form-check-input" />
+                            <label asp-for="RememberMe" class="form-check-label small text-muted">Remember me</label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary-gradient w-100 py-2 fw-bold mb-3">
+                        <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+                    </button>
+                </form>
+
+                <hr class="my-4 text-muted" />
+
+                <!-- 1-Click Quick Demo Switcher inside Login Form -->
+                <div class="text-center">
+                    <p class="text-muted small fw-semibold mb-2">Or test instantly using a demo role:</p>
+                    <div class="d-grid gap-2">
+                        <div class="btn-group w-100" role="group">
+                            <form asp-action="QuickDemoLogin" method="post" class="w-50 me-1">
+                                <input type="hidden" name="role" value="SuperAdmin" />
+                                <button type="submit" class="btn btn-sm btn-outline-warning w-100 fw-semibold">
+                                    <i class="bi bi-shield-check"></i> SuperAdmin
+                                </button>
+                            </form>
+                            <form asp-action="QuickDemoLogin" method="post" class="w-50 ms-1">
+                                <input type="hidden" name="role" value="Admin" />
+                                <button type="submit" class="btn btn-sm btn-outline-info w-100 fw-semibold">
+                                    <i class="bi bi-building"></i> Clinic Admin
+                                </button>
+                            </form>
+                        </div>
+                        <div class="btn-group w-100" role="group">
+                            <form asp-action="QuickDemoLogin" method="post" class="w-50 me-1">
+                                <input type="hidden" name="role" value="Doctor" />
+                                <button type="submit" class="btn btn-sm btn-outline-danger w-100 fw-semibold">
+                                    <i class="bi bi-heart-pulse"></i> Doctor
+                                </button>
+                            </form>
+                            <form asp-action="QuickDemoLogin" method="post" class="w-50 ms-1">
+                                <input type="hidden" name="role" value="Patient" />
+                                <button type="submit" class="btn btn-sm btn-outline-success w-100 fw-semibold">
+                                    <i class="bi bi-person"></i> Patient
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4 pt-2 border-top">
+                    <span class="text-muted small">New to MediCare?</span><br />
+                    <a asp-action="Register" class="text-primary fw-semibold small text-decoration-none me-3">Patient Sign Up</a>
+                    <a asp-action="RegisterClinic" class="text-info fw-semibold small text-decoration-none">Register a Clinic</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

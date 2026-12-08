@@ -1,0 +1,185 @@
+@model IEnumerable<MediCare.Core.DTOs.AppointmentDto>
+@using MediCare.Core.Entities
+@using MediCare.Core.DTOs
+@using MediCare.Core.Enums
+@{
+
+    ViewData["Title"] = "Patient Portal";
+    var patient = ViewBag.Patient as Patient;
+    var nextAppointment = ViewBag.NextAppointment as AppointmentDto;
+    var recentPrescriptions = ViewBag.RecentPrescriptions as IEnumerable<PrescriptionDto> ?? Enumerable.Empty<PrescriptionDto>();
+}
+
+<div class="container py-4">
+    <!-- Header -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+        <div>
+            <span class="badge bg-success bg-opacity-10 text-success fw-bold px-3 py-1 rounded-pill small">
+                Patient Medical Portal
+            </span>
+            <h2 class="fw-bold mt-1 mb-0">Hello, @(patient?.ApplicationUser?.FullName ?? "Patient")</h2>
+        </div>
+        <a asp-action="Book" class="btn btn-primary-gradient btn-lg">
+            <i class="bi bi-calendar-plus me-2"></i> Book Doctor Consultation
+        </a>
+    </div>
+
+    <!-- Top Cards: Next Visit Banner + Health Profile -->
+    <div class="row g-4 mb-4">
+        <!-- Next Visit Banner -->
+        <div class="col-lg-7">
+            @if (nextAppointment != null)
+            {
+                <div class="card-modern p-4 bg-gradient-blue text-white h-100 shadow">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <span class="badge bg-white text-primary px-3 py-1 rounded-pill fw-bold">NEXT UPCOMING VISIT</span>
+                        <span class="badge bg-white bg-opacity-25 text-white">#@nextAppointment.Id</span>
+                    </div>
+                    <h3 class="fw-bold mb-1">Dr. @nextAppointment.DoctorName</h3>
+                    <p class="opacity-75 mb-3"><i class="bi bi-heart-pulse"></i> @nextAppointment.SpecializationName Specialist</p>
+                    
+                    <div class="p-3 rounded-3 bg-white bg-opacity-15 d-flex flex-wrap gap-4 align-items-center mb-3">
+                        <div>
+                            <small class="opacity-75 d-block">Date</small>
+                            <span class="fw-bold fs-5">@nextAppointment.AppointmentDateTime.ToString("dddd, MMM dd, yyyy")</span>
+                        </div>
+                        <div>
+                            <small class="opacity-75 d-block">Time</small>
+                            <span class="fw-bold fs-5">@nextAppointment.AppointmentDateTime.ToString("hh:mm tt")</span>
+                        </div>
+                        <div>
+                            <small class="opacity-75 d-block">Status</small>
+                            <span class="badge bg-warning text-dark fw-bold">@nextAppointment.Status</span>
+                        </div>
+                    </div>
+
+                    <a asp-action="MyAppointments" class="btn btn-outline-light btn-sm fw-semibold">
+                        View Visit Details <i class="bi bi-arrow-right ms-1"></i>
+                    </a>
+                </div>
+            }
+            else
+            {
+                <div class="card-modern p-4 h-100 d-flex flex-column justify-content-center align-items-center text-center">
+                    <i class="bi bi-calendar-check text-muted display-4 mb-2"></i>
+                    <h5 class="fw-bold">No Upcoming Appointments</h5>
+                    <p class="text-muted small mb-3">Need to consult a specialist or schedule a routine checkup?</p>
+                    <a asp-action="Book" class="btn btn-primary-gradient">
+                        <i class="bi bi-plus-circle me-1"></i> Book Appointment Now
+                    </a>
+                </div>
+            }
+        </div>
+
+        <!-- Health Summary Card -->
+        <div class="col-lg-5">
+            <div class="card-modern p-4 h-100 shadow-sm border-0">
+                <h5 class="fw-bold text-primary mb-3">
+                    <i class="bi bi-shield-heart me-2"></i> Personal Health Profile
+                </h5>
+
+                <div class="row g-3">
+                    <div class="col-6">
+                        <div class="p-3 rounded-3 bg-light border text-center">
+                            <small class="text-muted d-block fw-semibold">Blood Group</small>
+                            <h4 class="fw-bold text-danger mb-0">@(patient?.BloodGroup ?? "N/A")</h4>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="p-3 rounded-3 bg-light border text-center">
+                            <small class="text-muted d-block fw-semibold">Past Visits</small>
+                            <h4 class="fw-bold text-primary mb-0">@ViewBag.TotalVisits</h4>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="p-2 px-3 rounded-3 bg-light border">
+                            <small class="text-muted d-block fw-semibold">Known Allergies</small>
+                            <span class="fw-bold text-dark">@(patient?.Allergies ?? "None recorded")</span>
+                        </div>
+                    </div>
+                    <div class="col-12">
+                        <div class="p-2 px-3 rounded-3 bg-light border">
+                            <small class="text-muted d-block fw-semibold">Emergency Contact</small>
+                            <span class="fw-bold text-dark">@(patient?.EmergencyContact ?? "None recorded")</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Visits Table -->
+    <div class="card-modern shadow-sm border-0 mb-4">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom">
+            <h5 class="fw-bold mb-0"><i class="bi bi-clock-history text-primary me-2"></i> Recent Consultations</h5>
+            <a asp-action="MyAppointments" class="text-primary small fw-semibold text-decoration-none">View All <i class="bi bi-chevron-right small"></i></a>
+        </div>
+        <div class="table-responsive">
+            <table class="table-modern">
+                <thead>
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>Doctor</th>
+                        <th>Specialization</th>
+                        <th>Fee</th>
+                        <th>Status</th>
+                        <th class="text-end">Prescription</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">
+                                You have not booked any appointments yet.
+                            </td>
+                        </tr>
+                    }
+                    @foreach (var a in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="fw-bold">@a.AppointmentDateTime.ToString("MMM dd, yyyy")</div>
+                                <small class="text-muted">@a.AppointmentDateTime.ToString("hh:mm tt")</small>
+                            </td>
+                            <td class="fw-semibold">Dr. @a.DoctorName</td>
+                            <td><span class="badge bg-light text-dark border">@a.SpecializationName</span></td>
+                            <td class="fw-bold text-success">$@a.Fee.ToString("N2")</td>
+                            <td>
+                                @if (a.Status == AppointmentStatus.Pending)
+                                {
+                                    <span class="badge-status-pending">Pending</span>
+                                }
+                                else if (a.Status == AppointmentStatus.Confirmed)
+                                {
+                                    <span class="badge-status-confirmed">Confirmed</span>
+                                }
+                                else if (a.Status == AppointmentStatus.Completed)
+                                {
+                                    <span class="badge-status-completed">Completed</span>
+                                }
+                                else
+                                {
+                                    <span class="badge-status-cancelled">@a.Status</span>
+                                }
+                            </td>
+
+                            <td class="text-end">
+                                @if (a.HasMedicalRecord)
+                                {
+                                    <a asp-action="MedicalRecords" class="btn btn-sm btn-outline-success">
+                                        <i class="bi bi-file-earmark-medical me-1"></i> Medical Record
+                                    </a>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small">-</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MediCare — DEPI Full Stack .NET Roadmap Infographic</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: #0f172a;
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      padding: 20px;
+      gap: 16px;
+    }
+    .toolbar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      padding: 10px 18px;
+      border-radius: 14px;
+      color: #f8fafc;
+      font-size: 14px;
+    }
+    .toolbar span {
+      opacity: 0.85;
+      margin-right: 8px;
+      font-weight: 500;
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 9px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .btn:hover { transform: translateY(-1px); opacity: 0.95; }
+    .btn-primary { background: linear-gradient(135deg, #2563eb, #06b6d4); color: #fff; }
+    .btn-secondary { background: linear-gradient(135deg, #7c3aed, #2563eb); color: #fff; }
+    .btn-ghost { background: rgba(255,255,255,0.12); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
+
+    .slide-frame {
+      width: 100%;
+      max-width: 1400px;
+      aspect-ratio: 16 / 9;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+      background: #f8fafc;
+    }
+    svg#roadmap-slide {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    @media print {
+      @page { size: 2560px 1440px; margin: 0; }
+      body { background: #fff; padding: 0; margin: 0; }
+      .toolbar { display: none !important; }
+      .slide-frame { max-width: none; width: 100vw; height: 100vh; border-radius: 0; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="toolbar">
+    <span>Slide Canvas: 2560 × 1440 (16:9)</span>
+    <button class="btn btn-primary" onclick="downloadPNG()">Download PNG (2560×1440)</button>
+    <button class="btn btn-secondary" onclick="downloadSVG()">Download SVG</button>
+    <button class="btn btn-ghost" onclick="window.print()">Print / Save PDF</button>
+  </div>
+
+  <div class="slide-frame">
+    <svg id="roadmap-slide" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2560 1440" width="2560" height="1440">
+      <defs>
+        <!-- Canvas & Ambient Gradients -->
+        <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#F8FAFC" />
+          <stop offset="55%" stop-color="#F1F5F9" />
+          <stop offset="100%" stop-color="#EEF2FF" />
+        </linearGradient>
+
+        <radialGradient id="glowCyan" cx="88%" cy="12%" r="45%">
+          <stop offset="0%" stop-color="#06B6D4" stop-opacity="0.10" />
+          <stop offset="100%" stop-color="#06B6D4" stop-opacity="0" />
+        </radialGradient>
+
+        <radialGradient id="glowPurple" cx="12%" cy="85%" r="45%">
+          <stop offset="0%" stop-color="#7C3AED" stop-opacity="0.08" />
+          <stop offset="100%" stop-color="#7C3AED" stop-opacity="0" />
+        </radialGradient>
+
+        <!-- Accent Gradients -->
+        <linearGradient id="depiAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0F2B5B" />
+          <stop offset="50%" stop-color="#7C3AED" />
+          <stop offset="100%" stop-color="#06B6D4" />
+        </linearGradient>
+
+        <linearGradient id="depiMarkGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0F2B5B" />
+          <stop offset="100%" stop-color="#0891B2" />
+        </linearGradient>
+
+        <linearGradient id="blueGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0F2B5B" />
+          <stop offset="100%" stop-color="#1D4ED8" />
+        </linearGradient>
+
+        <linearGradient id="purpleGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#6D28D9" />
+          <stop offset="100%" stop-color="#8B5CF6" />
+        </linearGradient>
+
+        <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#0891B2" />
+          <stop offset="100%" stop-color="#06B6D4" />
+        </linearGradient>
+
+        <linearGradient id="orangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#EA580C" />
+          <stop offset="100%" stop-color="#F97316" />
+        </linearGradient>
+
+        <linearGradient id="greenGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stop-color="#059669" />
+          <stop offset="100%" stop-color="#10B981" />
+        </linearGradient>
+
+        <linearGradient id="outcomesBannerGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#0B1F44" />
+          <stop offset="55%" stop-color="#163570" />
+          <stop offset="100%" stop-color="#1E293B" />
+        </linearGradient>
+
+        <linearGradient id="connectorGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#94A3B8" />
+          <stop offset="100%" stop-color="#0891B2" />
+        </linearGradient>
+
+        <!-- Subtle Dot Grid Pattern -->
+        <pattern id="dotGrid" width="32" height="32" patternUnits="userSpaceOnUse">
+          <circle cx="2" cy="2" r="1.2" fill="#CBD5E1" opacity="0.45" />
+        </pattern>
+
+        <!-- Premium Card Shadows -->
+        <filter id="cardShadow" x="-8%" y="-8%" width="116%" height="120%">
+          <feDropShadow dx="0" dy="10" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.07" />
+        </filter>
+        <filter id="softShadow" x="-6%" y="-6%" width="112%" height="116%">
+          <feDropShadow dx="0" dy="4" stdDeviation="8" flood-color="#0F172A" flood-opacity="0.05" />
+        </filter>
+
+        <!-- Arrowhead Markers -->
+        <marker id="arrowBlue" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+          <path d="M 1 2 L 10 6 L 1 10 z" fill="#1D4ED8" />
+        </marker>
+        <marker id="arrowCyan" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+          <path d="M 1 2 L 10 6 L 1 10 z" fill="#0891B2" />
+        </marker>
+        <marker id="arrowPurple" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="10" markerHeight="10" orient="auto">
+          <path d="M 1 2 L 10 6 L 1 10 z" fill="#7C3AED" />
+        </marker>
+      </defs>
+
+      <!-- ==================== BACKGROUND ==================== -->
+      <rect width="2560" height="1440" fill="url(#bgGrad)" />
+      <rect width="2560" height="1440" fill="url(#dotGrid)" />
+      <rect width="2560" height="1440" fill="url(#glowCyan)" />
+      <rect width="2560" height="1440" fill="url(#glowPurple)" />
+
+      <!-- ==================== BAND 1: DEPI HEADER (~8% = 115px) ==================== -->
+      <rect x="0" y="0" width="2560" height="115" fill="#FFFFFF" fill-opacity="0.92" />
+      <rect x="0" y="0" width="2560" height="5" fill="url(#depiAccent)" />
+      <line x1="0" y1="115" x2="2560" y2="115" stroke="#E2E8F0" stroke-width="1.5" />
+
+      <!-- Clean Minimal DEPI Wordmark (Top-Left) -->
+      <g transform="translate(64, 24)">
+        <!-- Geometric Emblem -->
+        <rect x="0" y="6" width="56" height="56" rx="14" fill="url(#depiMarkGrad)" />
+        <path d="M16 20 H30 C39 20 44 25.5 44 34 C44 42.5 39 48 30 48 H16 Z M23 26.5 V41.5 H29.5 C34.5 41.5 37 38.5 37 34 C37 29.5 34.5 26.5 29.5 26.5 Z" fill="#FFFFFF" />
+        <circle cx="43" cy="19" r="4" fill="#06B6D4" />
+
+        <!-- Wordmark Typography -->
+        <text x="74" y="38" font-size="30" font-weight="800" fill="#0F2B5B" letter-spacing="2">DEPI</text>
+        <text x="74" y="61" font-size="16" font-weight="600" fill="#64748B" letter-spacing="0.4">Digital Egypt Pioneers Initiative</text>
+      </g>
+
+      <!-- Track Name Pill (Top-Right) -->
+      <g transform="translate(2120, 27)">
+        <rect x="0" y="0" width="376" height="62" rx="31" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5" filter="url(#softShadow)" />
+        <circle cx="30" cy="31" r="7" fill="url(#purpleGrad)" />
+        <text x="50" y="37" font-size="18" font-weight="600" fill="#64748B">Track:</text>
+        <text x="115" y="37" font-size="21" font-weight="800" fill="#0F2B5B">Full Stack .NET</text>
+      </g>
+
+      <!-- ==================== BAND 2: HERO OVERVIEW STRIP ==================== -->
+      <g transform="translate(64, 146)">
+        <!-- Pill Label -->
+        <rect x="0" y="0" width="290" height="32" rx="16" fill="#E0F2FE" stroke="#BAE6FD" stroke-width="1" />
+        <text x="145" y="21" text-anchor="middle" font-size="14" font-weight="700" fill="#0369A1" letter-spacing="1.2">PROJECT ROADMAP OVERVIEW</text>
+
+        <!-- Main Project Title & One-Sentence Summary -->
+        <text x="0" y="88" font-size="54" font-weight="800" fill="#0F2B5B" letter-spacing="-0.8">MediCare</text>
+        <rect x="262" y="54" width="3" height="36" rx="1.5" fill="#CBD5E1" />
+        <text x="286" y="79" font-size="24" font-weight="500" fill="#334155">Multi-tenant healthcare &amp; clinic management web application built with ASP.NET Core MVC</text>
+
+        <!-- Right-side Executive Quick Tags -->
+        <g transform="translate(1852, 34)">
+          <rect x="0" y="0" width="184" height="44" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#softShadow)" />
+          <circle cx="22" cy="22" r="5" fill="#0891B2" />
+          <text x="38" y="28" font-size="16" font-weight="700" fill="#1E293B">Multi-Tenant</text>
+
+          <rect x="200" y="0" width="210" height="44" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#softShadow)" />
+          <circle cx="222" cy="22" r="5" fill="#7C3AED" />
+          <text x="238" y="28" font-size="16" font-weight="700" fill="#1E293B">Role-Based Access</text>
+
+          <rect x="426" y="0" width="154" height="44" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" filter="url(#softShadow)" />
+          <circle cx="448" cy="22" r="5" fill="#059669" />
+          <text x="464" y="28" font-size="16" font-weight="700" fill="#1E293B">4-Layer App</text>
+        </g>
+      </g>
+
+      <!-- ==================== BAND 3: HORIZONTAL ROADMAP FLOW (LEFT -> RIGHT) ==================== -->
+      <!-- Connectors between Roadmap Cards -->
+      <path d="M 604 526 L 656 526" stroke="#EA580C" stroke-width="3.5" stroke-dasharray="6 5" marker-end="url(#arrowBlue)" />
+      <path d="M 1224 526 L 1276 526" stroke="#1D4ED8" stroke-width="3.5" stroke-dasharray="6 5" marker-end="url(#arrowPurple)" />
+      <path d="M 1814 526 L 1866 526" stroke="#7C3AED" stroke-width="3.5" stroke-dasharray="6 5" marker-end="url(#arrowCyan)" />
+
+      <!-- CARD 01: BUSINESS PROBLEM -->
+      <g filter="url(#cardShadow)">
+        <rect x="64" y="290" width="540" height="472" rx="22" fill="#FFFFFF" fill-opacity="0.94" stroke="#E2E8F0" stroke-width="1.5" />
+        <rect x="64" y="290" width="540" height="8" rx="4" fill="url(#orangeGrad)" />
+
+        <!-- Icon Badge -->
+        <rect x="96" y="324" width="60" height="60" rx="16" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5" />
+        <!-- Outline FileWarning Icon -->
+        <g transform="translate(111, 339)" fill="none" stroke="#EA580C" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M18 3H7a2 2 0 0 0-2 2v20a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V10z"/>
+          <path d="M18 3v7h7"/>
+          <line x1="15" y1="14" x2="15" y2="19"/>
+          <circle cx="15" cy="23" r="0.8" fill="#EA580C"/>
+        </g>
+
+        <text x="174" y="346" font-size="14" font-weight="800" fill="#EA580C" letter-spacing="1.2">STEP 01</text>
+        <text x="174" y="376" font-size="27" font-weight="800" fill="#0F2B5B">Business Problem</text>
+        <line x1="96" y1="406" x2="572" y2="406" stroke="#F1F5F9" stroke-width="2" />
+
+        <!-- Keywords / Bullets (Max 4) -->
+        <g transform="translate(96, 452)">
+          <circle cx="10" cy="0" r="6" fill="#F97316" />
+          <text x="30" y="7" font-size="21" font-weight="700" fill="#1E293B">Scattered Paper Records</text>
+          <text x="30" y="34" font-size="18" font-weight="500" fill="#64748B">Manual workflows prone to data loss</text>
+
+          <circle cx="10" cy="92" r="6" fill="#F97316" />
+          <text x="30" y="99" font-size="21" font-weight="700" fill="#1E293B">No Unified Clinic System</text>
+          <text x="30" y="126" font-size="18" font-weight="500" fill="#64748B">Disconnected doctor &amp; patient tracking</text>
+
+          <circle cx="10" cy="184" r="6" fill="#F97316" />
+          <text x="30" y="191" font-size="21" font-weight="700" fill="#1E293B">Fragmented Medical Data</text>
+          <text x="30" y="218" font-size="18" font-weight="500" fill="#64748B">Separate appointments, Rx &amp; records</text>
+        </g>
+      </g>
+
+      <!-- CARD 02: PROPOSED SOLUTION -->
+      <g filter="url(#cardShadow)">
+        <rect x="664" y="290" width="560" height="472" rx="22" fill="#FFFFFF" fill-opacity="0.94" stroke="#E2E8F0" stroke-width="1.5" />
+        <rect x="664" y="290" width="560" height="8" rx="4" fill="url(#blueGrad)" />
+
+        <!-- Icon Badge -->
+        <rect x="696" y="324" width="60" height="60" rx="16" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5" />
+        <!-- Outline ShieldCheck Icon -->
+        <g transform="translate(711, 339)" fill="none" stroke="#1D4ED8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 3l10 4v7c0 7-4.5 12-10 14C9.5 26 5 21 5 14V7l10-4z"/>
+          <path d="M11 15l3 3 6-6"/>
+        </g>
+
+        <text x="774" y="346" font-size="14" font-weight="800" fill="#1D4ED8" letter-spacing="1.2">STEP 02</text>
+        <text x="774" y="376" font-size="27" font-weight="800" fill="#0F2B5B">Proposed Solution</text>
+        <line x1="696" y1="406" x2="1192" y2="406" stroke="#F1F5F9" stroke-width="2" />
+
+        <g transform="translate(696, 446)">
+          <circle cx="10" cy="0" r="6" fill="#1D4ED8" />
+          <text x="30" y="7" font-size="21" font-weight="700" fill="#1E293B">Multi-Tenant Web Platform</text>
+          <text x="30" y="32" font-size="18" font-weight="500" fill="#64748B">Isolated clinic workspaces in one app</text>
+
+          <circle cx="10" cy="76" r="6" fill="#1D4ED8" />
+          <text x="30" y="83" font-size="21" font-weight="700" fill="#1E293B">Subscription Plan Governance</text>
+          <text x="30" y="108" font-size="18" font-weight="500" fill="#64748B">Per-clinic plans, status &amp; expiry rules</text>
+
+          <circle cx="10" cy="152" r="6" fill="#1D4ED8" />
+          <text x="30" y="159" font-size="21" font-weight="700" fill="#1E293B">End-to-End Clinical Hub</text>
+          <text x="30" y="184" font-size="18" font-weight="500" fill="#64748B">Doctors, patients, bookings, Rx &amp; files</text>
+
+          <circle cx="10" cy="228" r="6" fill="#1D4ED8" />
+          <text x="30" y="235" font-size="21" font-weight="700" fill="#1E293B">Secure Role-Based Access</text>
+          <text x="30" y="260" font-size="18" font-weight="500" fill="#64748B">Protected via ASP.NET Core Identity</text>
+        </g>
+      </g>
+
+      <!-- CARD 03: TARGET USERS & ROLES -->
+      <g filter="url(#cardShadow)">
+        <rect x="1284" y="290" width="530" height="472" rx="22" fill="#FFFFFF" fill-opacity="0.94" stroke="#E2E8F0" stroke-width="1.5" />
+        <rect x="1284" y="290" width="530" height="8" rx="4" fill="url(#purpleGrad)" />
+
+        <!-- Icon Badge -->
+        <rect x="1316" y="324" width="60" height="60" rx="16" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.5" />
+        <!-- Outline Users Icon -->
+        <g transform="translate(1331, 339)" fill="none" stroke="#7C3AED" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="10" r="4"/>
+          <path d="M3 25c0-4 3.5-7 8-7s8 3 8 7"/>
+          <circle cx="22" cy="11" r="3"/>
+          <path d="M22 18c3 0 5.5 2.5 5.5 6"/>
+        </g>
+
+        <text x="1394" y="346" font-size="14" font-weight="800" fill="#7C3AED" letter-spacing="1.2">STEP 03</text>
+        <text x="1394" y="376" font-size="27" font-weight="800" fill="#0F2B5B">Users &amp; Access</text>
+        <line x1="1316" y1="406" x2="1782" y2="406" stroke="#F1F5F9" stroke-width="2" />
+
+        <!-- Role Cards inside Card 03 -->
+        <g transform="translate(1316, 434)">
+          <rect x="0" y="0" width="466" height="66" rx="14" fill="#FAF5FF" stroke="#E9D5FF" stroke-width="1.2" />
+          <circle cx="26" cy="33" r="8" fill="#7C3AED" />
+          <text x="48" y="29" font-size="20" font-weight="800" fill="#1E293B">Admin</text>
+          <text x="48" y="52" font-size="16" font-weight="500" fill="#64748B">Clinic tenants, plans, doctors &amp; oversight</text>
+
+          <rect x="0" y="82" width="466" height="66" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+          <circle cx="26" cy="115" r="8" fill="#1D4ED8" />
+          <text x="48" y="111" font-size="20" font-weight="800" fill="#1E293B">Doctor</text>
+          <text x="48" y="134" font-size="16" font-weight="500" fill="#64748B">Appointments, prescriptions &amp; medical records</text>
+
+          <rect x="0" y="164" width="466" height="66" rx="14" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2" />
+          <circle cx="26" cy="197" r="8" fill="#0891B2" />
+          <text x="48" y="193" font-size="20" font-weight="800" fill="#1E293B">Patient</text>
+          <text x="48" y="216" font-size="16" font-weight="500" fill="#64748B">Appointment booking &amp; clinical history</text>
+
+          <rect x="0" y="246" width="466" height="54" rx="12" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+          <text x="233" y="279" text-anchor="middle" font-size="16" font-weight="700" fill="#475569">Auth Engine: ASP.NET Core Identity (RBAC)</text>
+        </g>
+      </g>
+
+      <!-- CARD 04: CORE FEATURES -->
+      <g filter="url(#cardShadow)">
+        <rect x="1874" y="290" width="622" height="472" rx="22" fill="#FFFFFF" fill-opacity="0.94" stroke="#E2E8F0" stroke-width="1.5" />
+        <rect x="1874" y="290" width="622" height="8" rx="4" fill="url(#cyanGrad)" />
+
+        <!-- Icon Badge -->
+        <rect x="1906" y="324" width="60" height="60" rx="16" fill="#ECFEFF" stroke="#A5F3FC" stroke-width="1.5" />
+        <!-- Outline Grid / Modules Icon -->
+        <g transform="translate(1921, 339)" fill="none" stroke="#0891B2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="3" width="10" height="10" rx="2"/>
+          <rect x="17" y="3" width="10" height="10" rx="2"/>
+          <rect x="3" y="17" width="10" height="10" rx="2"/>
+          <rect x="17" y="17" width="10" height="10" rx="2"/>
+        </g>
+
+        <text x="1984" y="346" font-size="14" font-weight="800" fill="#0891B2" letter-spacing="1.2">STEP 04</text>
+        <text x="1984" y="376" font-size="27" font-weight="800" fill="#0F2B5B">Core Features</text>
+        <line x1="1906" y1="406" x2="2464" y2="406" stroke="#F1F5F9" stroke-width="2" />
+
+        <g transform="translate(1906, 446)">
+          <circle cx="10" cy="0" r="6" fill="#0891B2" />
+          <text x="30" y="7" font-size="20" font-weight="700" fill="#1E293B">Tenants &amp; Plan Limits</text>
+          <text x="30" y="32" font-size="17.5" font-weight="500" fill="#64748B">Plan status, expiry, max doctors &amp; monthly appts</text>
+
+          <circle cx="10" cy="76" r="6" fill="#0891B2" />
+          <text x="30" y="83" font-size="20" font-weight="700" fill="#1E293B">Doctors, Patients &amp; Specializations</text>
+          <text x="30" y="108" font-size="17.5" font-weight="500" fill="#64748B">Cardiology, Pediatrics, Orthopedics, Dermatology</text>
+
+          <circle cx="10" cy="152" r="6" fill="#0891B2" />
+          <text x="30" y="159" font-size="20" font-weight="700" fill="#1E293B">Appointments &amp; Prescriptions</text>
+          <text x="30" y="184" font-size="17.5" font-weight="500" fill="#64748B">Appointment booking, prescriptions &amp; Rx items</text>
+
+          <circle cx="10" cy="228" r="6" fill="#0891B2" />
+          <text x="30" y="235" font-size="20" font-weight="700" fill="#1E293B">Medical Records &amp; Data Integrity</text>
+          <text x="30" y="260" font-size="17.5" font-weight="500" fill="#64748B">File attachments, soft-delete filters &amp; startup seeding</text>
+        </g>
+      </g>
+
+      <!-- Vertical Flow Connector from Roadmap down to Architecture -->
+      <path d="M 944 762 L 944 794" stroke="#1D4ED8" stroke-width="3" stroke-dasharray="5 4" marker-end="url(#arrowBlue)" />
+
+      <!-- ==================== BAND 4: ARCHITECTURE & TECH STACK ==================== -->
+
+      <!-- LEFT PANEL: 05. LAYERED SYSTEM ARCHITECTURE -->
+      <g filter="url(#cardShadow)">
+        <rect x="64" y="802" width="1580" height="402" rx="22" fill="#FFFFFF" fill-opacity="0.95" stroke="#E2E8F0" stroke-width="1.5" />
+
+        <!-- Header -->
+        <rect x="96" y="828" width="52" height="52" rx="14" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5" />
+        <g transform="translate(109, 841)" fill="none" stroke="#0F2B5B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 2 8 13 14 24 8 13 2"/>
+          <polyline points="2 14 13 20 24 14"/>
+          <polyline points="2 20 13 26 24 20"/>
+        </g>
+        <text x="164" y="848" font-size="14" font-weight="800" fill="#1D4ED8" letter-spacing="1.2">STEP 05</text>
+        <text x="164" y="876" font-size="26" font-weight="800" fill="#0F2B5B">Layered System Architecture</text>
+
+        <rect x="1376" y="836" width="236" height="36" rx="18" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+        <text x="1494" y="859" text-anchor="middle" font-size="14" font-weight="700" fill="#475569">4-Tier Request Pipeline</text>
+
+        <line x1="96" y1="898" x2="1612" y2="898" stroke="#F1F5F9" stroke-width="2" />
+
+        <!-- Layer 1: Web -->
+        <g transform="translate(104, 924)">
+          <rect x="0" y="0" width="336" height="244" rx="18" fill="#F8FAFC" stroke="#93C5FD" stroke-width="2" />
+          <rect x="0" y="0" width="336" height="52" rx="18" fill="url(#blueGrad)" />
+          <rect x="0" y="34" width="336" height="18" fill="url(#blueGrad)" />
+          <text x="168" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">Web Layer</text>
+
+          <rect x="48" y="74" width="240" height="34" rx="10" fill="#DBEAFE" />
+          <text x="168" y="97" text-anchor="middle" font-size="17" font-weight="800" fill="#1E3A8A">ASP.NET Core MVC</text>
+
+          <text x="168" y="142" text-anchor="middle" font-size="16" font-weight="700" fill="#334155">Project: MediCare.Web</text>
+          <text x="168" y="176" text-anchor="middle" font-size="15.5" font-weight="500" fill="#64748B">Controllers &amp; Razor Views</text>
+          <text x="168" y="202" text-anchor="middle" font-size="15.5" font-weight="500" fill="#64748B">Identity RBAC &amp; File Upload</text>
+        </g>
+
+        <!-- Connector 1 -> 2 -->
+        <line x1="444" y1="1046" x2="484" y2="1046" stroke="#1D4ED8" stroke-width="3.5" marker-end="url(#arrowPurple)" />
+
+        <!-- Layer 2: Services -->
+        <g transform="translate(492, 924)">
+          <rect x="0" y="0" width="336" height="244" rx="18" fill="#F8FAFC" stroke="#C4B5FD" stroke-width="2" />
+          <rect x="0" y="0" width="336" height="52" rx="18" fill="url(#purpleGrad)" />
+          <rect x="0" y="34" width="336" height="18" fill="url(#purpleGrad)" />
+          <text x="168" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">Services Layer</text>
+
+          <rect x="48" y="74" width="240" height="34" rx="10" fill="#EDE9FE" />
+          <text x="168" y="97" text-anchor="middle" font-size="17" font-weight="800" fill="#5B21B6">Business Logic</text>
+
+          <text x="168" y="142" text-anchor="middle" font-size="16" font-weight="700" fill="#334155">Project: MediCare.Services</text>
+          <text x="168" y="176" text-anchor="middle" font-size="15.5" font-weight="500" fill="#64748B">Tenant Plan &amp; Quota Checks</text>
+          <text x="168" y="202" text-anchor="middle" font-size="15.5" font-weight="500" fill="#64748B">Appointments, Rx &amp; Records</text>
+        </g>
+
+        <!-- Connector 2 -> 3 -->
+        <line x1="832" y1="1046" x2="872" y2="1046" stroke="#7C3AED" stroke-width="3.5" marker-end="url(#arrowCyan)" />
+
+        <!-- Layer 3: Data -->
+        <g transform="translate(880, 924)">
+          <rect x="0" y="0" width="336" height="244" rx="18" fill="#F8FAFC" stroke="#67E8F9" stroke-width="2" />
+          <rect x="0" y="0" width="336" height="52" rx="18" fill="url(#cyanGrad)" />
+          <rect x="0" y="34" width="336" height="18" fill="url(#cyanGrad)" />
+          <text x="168" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">Data Layer</text>
+
+          <rect x="48" y="74" width="240" height="34" rx="10" fill="#CFFAFE" />
+          <text x="168" y="97" text-anchor="middle" font-size="17" font-weight="800" fill="#155E75">EF Core &amp; DbContext</text>
+
+          <text x="168" y="142" text-anchor="middle" font-size="16" font-weight="700" fill="#334155">Project: MediCare.Data</text>
+          <text x="168" y="176" text-anchor="middle" font-size="15.5" font-weight="500" fill="#64748B">Global Soft-Delete Filters</text>
+          <text x="168" y="202" text-anchor="middle" font-size="15.5" font-weight="500" fill="#64748B">Startup Database Seeding</text>
+        </g>
+
+        <!-- Connector 3 -> 4 -->
+        <line x1="1220" y1="1046" x2="1260" y2="1046" stroke="#0891B2" stroke-width="3.5" marker-end="url(#arrowBlue)" />
+
+        <!-- Layer 4: SQL Server -->
+        <g transform="translate(1268, 924)">
+          <rect x="0" y="0" width="336" height="244" rx="18" fill="#F8FAFC" stroke="#6EE7B7" stroke-width="2" />
+          <rect x="0" y="0" width="336" height="52" rx="18" fill="url(#greenGrad)" />
+          <rect x="0" y="34" width="336" height="18" fill="url(#greenGrad)" />
+          <text x="168" y="34" text-anchor="middle" font-size="20" font-weight="800" fill="#FFFFFF">Database</text>
+
+          <rect x="48" y="74" width="240" height="34" rx="10" fill="#D1FAE5" />
+          <text x="168" y="97" text-anchor="middle" font-size="17" font-weight="800" fill="#065F46">SQL Server</text>
+
+          <text x="168" y="142" text-anchor="middle" font-size="16" font-weight="700" fill="#334155">Relational Persistence</text>
+          <text x="168" y="176" text-anchor="middle" font-size="15.5" font-weight="500" fill="#64748B">Tenants, Roles &amp; Demo Users</text>
+          <text x="168" y="202" text-anchor="middle" font-size="15.5" font-weight="500" fill="#64748B">Specializations, Rx &amp; Records</text>
+        </g>
+      </g>
+
+      <!-- RIGHT PANEL: 06. TECHNOLOGY STACK -->
+      <g filter="url(#cardShadow)">
+        <rect x="1684" y="802" width="812" height="402" rx="22" fill="#FFFFFF" fill-opacity="0.95" stroke="#E2E8F0" stroke-width="1.5" />
+
+        <!-- Header -->
+        <rect x="1716" y="828" width="52" height="52" rx="14" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.5" />
+        <g transform="translate(1729, 841)" fill="none" stroke="#6D28D9" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="8 7 2 13 8 19"/>
+          <polyline points="18 7 24 13 18 19"/>
+          <line x1="15" y1="5" x2="11" y2="21"/>
+        </g>
+        <text x="1784" y="848" font-size="14" font-weight="800" fill="#6D28D9" letter-spacing="1.2">STEP 06</text>
+        <text x="1784" y="876" font-size="26" font-weight="800" fill="#0F2B5B">Technology Stack</text>
+
+        <line x1="1716" y1="898" x2="2464" y2="898" stroke="#F1F5F9" stroke-width="2" />
+
+        <!-- 5 Modern Tech Badges -->
+        <!-- Badge 1: ASP.NET Core MVC -->
+        <g transform="translate(1724, 920)">
+          <rect x="0" y="0" width="356" height="74" rx="16" fill="#EFF6FF" stroke="#BFDBFE" stroke-width="1.5" />
+          <rect x="14" y="16" width="42" height="42" rx="11" fill="url(#blueGrad)" />
+          <text x="35" y="43" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">MVC</text>
+          <text x="72" y="35" font-size="19" font-weight="800" fill="#0F2B5B">ASP.NET Core MVC</text>
+          <text x="72" y="57" font-size="14" font-weight="600" fill="#475569">Web Application Framework</text>
+        </g>
+
+        <!-- Badge 2: .NET 10 -->
+        <g transform="translate(2100, 920)">
+          <rect x="0" y="0" width="356" height="74" rx="16" fill="#F5F3FF" stroke="#DDD6FE" stroke-width="1.5" />
+          <rect x="14" y="16" width="42" height="42" rx="11" fill="url(#purpleGrad)" />
+          <text x="35" y="43" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">.NET</text>
+          <text x="72" y="35" font-size="19" font-weight="800" fill="#0F2B5B">.NET 10</text>
+          <text x="72" y="57" font-size="14" font-weight="600" fill="#475569">Target Runtime Platform</text>
+        </g>
+
+        <!-- Badge 3: Entity Framework Core -->
+        <g transform="translate(1724, 1010)">
+          <rect x="0" y="0" width="356" height="74" rx="16" fill="#ECFEFF" stroke="#A5F3FC" stroke-width="1.5" />
+          <rect x="14" y="16" width="42" height="42" rx="11" fill="url(#cyanGrad)" />
+          <text x="35" y="43" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">EF</text>
+          <text x="72" y="35" font-size="19" font-weight="800" fill="#0F2B5B">Entity Framework Core</text>
+          <text x="72" y="57" font-size="14" font-weight="600" fill="#475569">ORM &amp; Global Query Filters</text>
+        </g>
+
+        <!-- Badge 4: SQL Server -->
+        <g transform="translate(2100, 1010)">
+          <rect x="0" y="0" width="356" height="74" rx="16" fill="#ECFDF5" stroke="#A7F3D0" stroke-width="1.5" />
+          <rect x="14" y="16" width="42" height="42" rx="11" fill="url(#greenGrad)" />
+          <text x="35" y="43" text-anchor="middle" font-size="14" font-weight="800" fill="#FFFFFF">SQL</text>
+          <text x="72" y="35" font-size="19" font-weight="800" fill="#0F2B5B">SQL Server</text>
+          <text x="72" y="57" font-size="14" font-weight="600" fill="#475569">Relational Database Engine</text>
+        </g>
+
+        <!-- Badge 5: ASP.NET Core Identity -->
+        <g transform="translate(1724, 1100)">
+          <rect x="0" y="0" width="732" height="72" rx="16" fill="#FFF7ED" stroke="#FED7AA" stroke-width="1.5" />
+          <rect x="14" y="15" width="42" height="42" rx="11" fill="url(#orangeGrad)" />
+          <g transform="translate(23, 24)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="4" y="10" width="16" height="11" rx="2"/>
+            <path d="M8 10V7a4 4 0 0 1 8 0v3"/>
+          </g>
+          <text x="72" y="34" font-size="19" font-weight="800" fill="#0F2B5B">ASP.NET Core Identity</text>
+          <text x="72" y="56" font-size="14.5" font-weight="600" fill="#475569">Authentication &amp; Role-Based Access Control (Admin • Doctor • Patient)</text>
+        </g>
+      </g>
+
+      <!-- ==================== BAND 5: PROJECT OUTCOMES FOOTER ==================== -->
+      <g filter="url(#cardShadow)">
+        <rect x="64" y="1238" width="2432" height="142" rx="22" fill="url(#outcomesBannerGrad)" />
+
+        <!-- Title Block -->
+        <g transform="translate(104, 1272)">
+          <text x="0" y="22" font-size="14" font-weight="800" fill="#38BDF8" letter-spacing="1.6">DELIVERABLES</text>
+          <text x="0" y="60" font-size="34" font-weight="800" fill="#FFFFFF">Project Outcomes</text>
+        </g>
+
+        <line x1="454" y1="1264" x2="454" y2="1354" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.5" />
+
+        <!-- Deliverable 1 -->
+        <g transform="translate(496, 1264)">
+          <rect x="0" y="0" width="606" height="90" rx="16" fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.2" />
+          <circle cx="42" cy="45" r="20" fill="#10B981" />
+          <path d="M33 45 L39 51 L51 39" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="78" y="39" font-size="22" font-weight="800" fill="#FFFFFF">Working Web Application</text>
+          <text x="78" y="65" font-size="16" font-weight="500" fill="#CBD5E1">Multi-tenant ASP.NET Core MVC clinic platform</text>
+        </g>
+
+        <!-- Deliverable 2 -->
+        <g transform="translate(1134, 1264)">
+          <rect x="0" y="0" width="626" height="90" rx="16" fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.2" />
+          <circle cx="42" cy="45" r="20" fill="#10B981" />
+          <path d="M33 45 L39 51 L51 39" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="78" y="39" font-size="22" font-weight="800" fill="#FFFFFF">Source Code</text>
+          <text x="78" y="65" font-size="16" font-weight="500" fill="#CBD5E1">MediCare.slnx (Core, Data, Services, Web)</text>
+        </g>
+
+        <!-- Deliverable 3 -->
+        <g transform="translate(1792, 1264)">
+          <rect x="0" y="0" width="664" height="90" rx="16" fill="#FFFFFF" fill-opacity="0.09" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="1.2" />
+          <circle cx="42" cy="45" r="20" fill="#10B981" />
+          <path d="M33 45 L39 51 L51 39" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+          <text x="78" y="39" font-size="22" font-weight="800" fill="#FFFFFF">SQL Server Database with Seed Data</text>
+          <text x="78" y="65" font-size="16" font-weight="500" fill="#CBD5E1">Pre-seeded roles, tenants, specializations &amp; demo users</text>
+        </g>
+      </g>
+    </svg>
+  </div>
+
+  <script>
+    function downloadSVG() {
+      const svg = document.getElementById('roadmap-slide');
+      const serializer = new XMLSerializer();
+      let source = serializer.serializeToString(svg);
+      if (!source.match(/^<svg[^>]+xmlns="http\:\/\/www\.w3\.org\/2000\/svg"/)) {
+        source = source.replace(/^<svg/, '<svg xmlns="http://www.w3.org/2000/svg"');
+      }
+      const blob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'MediCare-DEPI-Roadmap.svg';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function downloadPNG() {
+      const svg = document.getElementById('roadmap-slide');
+      const serializer = new XMLSerializer();
+      const source = serializer.serializeToString(svg);
+      const svgBlob = new Blob([source], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+
+      const img = new Image();
+      img.onload = function () {
+        const canvas = document.createElement('canvas');
+        canvas.width = 2560;
+        canvas.height = 1440;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, 2560, 1440);
+        URL.revokeObjectURL(url);
+
+        const pngUrl = canvas.toDataURL('image/png');
+        const a = document.createElement('a');
+        a.href = pngUrl;
+        a.download = 'MediCare-DEPI-Roadmap-2560x1440.png';
+        a.click();
+      };
+      img.src = url;
+    }
+  </script>
+</body>
+</html>

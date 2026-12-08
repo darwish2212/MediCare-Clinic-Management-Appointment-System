@@ -1,0 +1,17 @@
+@{
+    ViewData["Title"] = "Access Denied";
+}
+
+<div class="container py-5 text-center">
+    <div class="card-modern p-5 mx-auto" style="max-width: 550px;">
+        <div class="text-danger mb-3">
+            <i class="bi bi-shield-x display-1"></i>
+        </div>
+        <h2 class="fw-bold mb-2">Access Denied</h2>
+        <p class="text-muted">You do not have permission to access this resource or tenant context.</p>
+        <div class="d-flex justify-content-center gap-2 mt-4">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">Go to Home</a>
+            <a asp-controller="Account" asp-action="Login" class="btn btn-primary-gradient">Sign in with different account</a>
+        </div>
+    </div>
+</div>

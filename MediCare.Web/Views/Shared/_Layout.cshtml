@@ -1,0 +1,277 @@
+@using MediCare.Core.Entities
+@using MediCare.Core.Enums
+@using MediCare.Core.Interfaces
+@inject ITenantContext TenantContext
+@inject IUnitOfWork UnitOfWork
+
+@{
+    var activeTenantId = TenantContext.CurrentTenantId;
+    string clinicName = "MediCare Cloud";
+    if (activeTenantId.HasValue)
+    {
+        var activeTenant = await UnitOfWork.Tenants.GetByIdAsync(activeTenantId.Value);
+        if (activeTenant != null)
+        {
+            clinicName = activeTenant.Name;
+        }
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - MediCare Cloud SaaS</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <!-- Custom Modern Styling -->
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+
+    <!-- 1-Click Demo Testing Quickbar -->
+    <div class="demo-quickbar">
+        <div class="d-flex align-items-center gap-2">
+            <span class="badge-label"><i class="bi bi-lightning-charge-fill text-warning"></i> 1-Click Demo Roles</span>
+            <span class="d-none d-md-inline text-muted">Test any role instantly:</span>
+        </div>
+        <div class="d-flex align-items-center gap-1">
+            <form asp-controller="Account" asp-action="QuickDemoLogin" method="post" class="d-inline">
+                <input type="hidden" name="role" value="SuperAdmin" />
+                <button type="submit" class="btn-demo-pill" title="Login as Platform SuperAdmin">
+                    <i class="bi bi-shield-check text-warning"></i> SuperAdmin
+                </button>
+            </form>
+            <form asp-controller="Account" asp-action="QuickDemoLogin" method="post" class="d-inline">
+                <input type="hidden" name="role" value="Admin" />
+                <button type="submit" class="btn-demo-pill" title="Login as Al-Amal Clinic Admin">
+                    <i class="bi bi-building text-info"></i> Clinic Admin
+                </button>
+            </form>
+            <form asp-controller="Account" asp-action="QuickDemoLogin" method="post" class="d-inline">
+                <input type="hidden" name="role" value="Doctor" />
+                <button type="submit" class="btn-demo-pill" title="Login as Dr. Ahmed Mostafa (Cardiology)">
+                    <i class="bi bi-heart-pulse text-danger"></i> Doctor
+                </button>
+            </form>
+            <form asp-controller="Account" asp-action="QuickDemoLogin" method="post" class="d-inline">
+                <input type="hidden" name="role" value="Patient" />
+                <button type="submit" class="btn-demo-pill" title="Login as Patient Tarek">
+                    <i class="bi bi-person text-success"></i> Patient
+                </button>
+            </form>
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline ms-2">
+                    <button type="submit" class="btn-demo-pill text-danger border-danger">
+                        <i class="bi bi-box-arrow-right"></i> Logout
+                    </button>
+                </form>
+            }
+        </div>
+    </div>
+
+    <!-- Main Navigation Bar -->
+    <header>
+        <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+            <div class="container-fluid px-lg-5">
+                <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                    <i class="bi bi-hospital"></i> MediCare<span class="badge bg-primary text-white fs-6 ms-1 py-1 px-2 rounded-pill">SaaS</span>
+                </a>
+                <button class="navbar-toggler text-white border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavbar">
+                    <i class="bi bi-list fs-2 text-white"></i>
+                </button>
+
+                <div class="collapse navbar-collapse" id="mainNavbar">
+                    <ul class="navbar-nav me-auto mb-2 mb-lg-0 align-items-lg-center">
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Home" asp-action="Index"><i class="bi bi-house me-1"></i> Home</a>
+                        </li>
+
+                        @if (User.IsInRole(Roles.SuperAdmin))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="SuperAdmin" asp-action="Dashboard"><i class="bi bi-speedometer2 me-1"></i> SaaS Dashboard</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="SuperAdmin" asp-action="Clinics"><i class="bi bi-buildings me-1"></i> Clinics & Tenants</a>
+                            </li>
+                        }
+
+                        @if (User.IsInRole(Roles.Admin) || User.IsInRole(Roles.SuperAdmin))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Admin" asp-action="Dashboard"><i class="bi bi-bar-chart-line me-1"></i> Clinic Dashboard</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Admin" asp-action="Doctors"><i class="bi bi-people me-1"></i> Doctors</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Admin" asp-action="Appointments"><i class="bi bi-calendar-check me-1"></i> Appointments</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Admin" asp-action="Patients"><i class="bi bi-person-lines-fill me-1"></i> Patients</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Admin" asp-action="Settings"><i class="bi bi-gear me-1"></i> Subscription</a>
+                            </li>
+                        }
+
+                        @if (User.IsInRole(Roles.Doctor))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Doctor" asp-action="Dashboard"><i class="bi bi-activity me-1"></i> Doctor Queue</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Doctor" asp-action="Appointments"><i class="bi bi-calendar2-week me-1"></i> My Appointments</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Doctor" asp-action="Schedule"><i class="bi bi-clock me-1"></i> Availability Schedule</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Doctor" asp-action="Prescriptions"><i class="bi bi-file-medical me-1"></i> Prescriptions</a>
+                            </li>
+                        }
+
+                        @if (User.IsInRole(Roles.Patient))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Patient" asp-action="Dashboard"><i class="bi bi-grid me-1"></i> My Portal</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Patient" asp-action="Book"><i class="bi bi-calendar-plus me-1 text-info"></i> Book Appointment</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Patient" asp-action="MyAppointments"><i class="bi bi-calendar3 me-1"></i> My Visits</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Patient" asp-action="MedicalRecords"><i class="bi bi-clipboard2-pulse me-1"></i> Medical History</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" asp-controller="Patient" asp-action="Prescriptions"><i class="bi bi-capsule me-1"></i> Prescriptions</a>
+                            </li>
+                        }
+                    </ul>
+
+                    <!-- Right side status and profile -->
+                    <div class="d-flex align-items-center gap-3">
+                        @if (activeTenantId.HasValue)
+                        {
+                            <span class="badge badge-tenant d-none d-lg-inline-flex align-items-center gap-1">
+                                <i class="bi bi-building"></i> @clinicName
+                            </span>
+                        }
+
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <div class="dropdown">
+                                <button class="btn btn-dark dropdown-toggle d-flex align-items-center gap-2 border-secondary" type="button" data-bs-toggle="dropdown">
+                                    <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center" style="width: 32px; height: 32px; font-weight: 700;">
+                                        @(User.FindFirst("FullName")?.Value?.FirstOrDefault() ?? 'U')
+                                    </div>
+                                    <span class="text-white small fw-semibold">@User.FindFirst("FullName")?.Value</span>
+                                </button>
+                                <ul class="dropdown-menu dropdown-menu-end shadow border-0 mt-2">
+                                    <li><h6 class="dropdown-header">Signed in as <strong>@User.Identity.Name</strong></h6></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" asp-controller="Account" asp-action="Profile"><i class="bi bi-person me-2"></i> Profile</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <form asp-controller="Account" asp-action="Logout" method="post" class="px-2">
+                                            <button type="submit" class="btn btn-sm btn-outline-danger w-100">
+                                                <i class="bi bi-box-arrow-right me-1"></i> Sign Out
+                                            </button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </div>
+                        }
+                        else
+                        {
+                            <a asp-controller="Account" asp-action="Login" class="btn btn-outline-light btn-sm fw-semibold px-3">
+                                <i class="bi bi-box-arrow-in-right me-1"></i> Sign In
+                            </a>
+                            <a asp-controller="Account" asp-action="RegisterClinic" class="btn btn-primary-gradient btn-sm px-3">
+                                <i class="bi bi-plus-circle me-1"></i> Register Clinic
+                            </a>
+                        }
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Global Toast / Alert Messages -->
+    <div class="container mt-3">
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="alert alert-success alert-dismissible fade show shadow-sm border-0 d-flex align-items-center gap-2" role="alert">
+                <i class="bi bi-check-circle-fill fs-5 text-success"></i>
+                <div>@TempData["SuccessMessage"]</div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="alert alert-danger alert-dismissible fade show shadow-sm border-0 d-flex align-items-center gap-2" role="alert">
+                <i class="bi bi-exclamation-triangle-fill fs-5 text-danger"></i>
+                <div>@TempData["ErrorMessage"]</div>
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        }
+    </div>
+
+    <!-- Main Body -->
+    <main role="main" class="pb-5">
+        @RenderBody()
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="row g-4 mb-4">
+                <div class="col-lg-4">
+                    <h5 class="text-white fw-bold"><i class="bi bi-hospital text-info"></i> MediCare Cloud SaaS</h5>
+                    <p class="small text-muted">The complete multi-tenant clinic management system and digital healthcare platform. Providing smart scheduling, EHR, and e-prescriptions worldwide.</p>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h6 class="text-white fw-semibold mb-3">Platform</h6>
+                    <ul class="list-unstyled small">
+                        <li><a href="/#features" class="text-muted text-decoration-none">Features</a></li>
+                        <li><a href="/#pricing" class="text-muted text-decoration-none">SaaS Pricing</a></li>
+                        <li><a href="/#clinics" class="text-muted text-decoration-none">Clinic Directory</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h6 class="text-white fw-semibold mb-3">Portals</h6>
+                    <ul class="list-unstyled small">
+                        <li><a asp-controller="Account" asp-action="Login" class="text-muted text-decoration-none">Doctor Portal</a></li>
+                        <li><a asp-controller="Account" asp-action="Login" class="text-muted text-decoration-none">Patient Portal</a></li>
+                        <li><a asp-controller="Account" asp-action="RegisterClinic" class="text-muted text-decoration-none">Clinic Onboarding</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h6 class="text-white fw-semibold mb-3">Enterprise Healthcare SaaS</h6>
+                    <p class="small text-muted">Secure, HIPAA-compliant ready, multi-tenant database isolation, role-based access control and analytics.</p>
+                </div>
+            </div>
+            <div class="border-top border-secondary pt-3 d-flex flex-column flex-md-row justify-content-between align-items-center small text-muted">
+                <div>&copy; @DateTime.UtcNow.Year MediCare SaaS Platform. All rights reserved.</div>
+                <div class="d-flex gap-3 mt-2 mt-md-0">
+                    <a asp-controller="Home" asp-action="Privacy" class="text-muted text-decoration-none">Privacy Policy</a>
+                    <a href="#" class="text-muted text-decoration-none">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 Bundle JS -->
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

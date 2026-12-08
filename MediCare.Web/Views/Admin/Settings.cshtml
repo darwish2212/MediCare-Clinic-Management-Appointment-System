@@ -1,0 +1,81 @@
+@model MediCare.Core.DTOs.TenantDto
+@{
+    ViewData["Title"] = "Clinic Settings & Subscription";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Subscription Card -->
+            <div class="card-modern p-4 p-md-5 mb-4 border-primary" style="border-width: 2px;">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <span class="badge bg-primary px-3 py-1 rounded-pill fw-bold">ACTIVE SUBSCRIPTION</span>
+                    <span class="text-muted small">Renews: @(Model?.SubscriptionExpiresAt?.ToString("MMMM dd, yyyy") ?? "Annual")</span>
+                </div>
+                <h3 class="fw-bold mb-1">@Model?.SubscriptionPlan Plan</h3>
+                <p class="text-muted small mb-4">Enterprise-grade multi-tenant healthcare cloud infrastructure</p>
+
+                <!-- Quota 1: Doctors -->
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between small fw-bold mb-1">
+                        <span>Doctors Quota</span>
+                        <span>@Model?.DoctorsCount / @Model?.MaxDoctors Doctors Used</span>
+                    </div>
+                    @{
+                        int docPercentage = (Model != null && Model.MaxDoctors > 0) ? (Model.DoctorsCount * 100 / Model.MaxDoctors) : 0;
+                    }
+                    <div class="progress" style="height: 10px;">
+                        <div class="progress-bar bg-primary" role="progressbar" style="width: @docPercentage%;"></div>
+                    </div>
+                </div>
+
+                <!-- Quota 2: Appointments -->
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between small fw-bold mb-1">
+                        <span>Monthly Consultations Quota</span>
+                        <span>@Model?.AppointmentsCount / @Model?.MaxAppointmentsPerMonth Visits</span>
+                    </div>
+                    @{
+                        int aptPercentage = (Model != null && Model.MaxAppointmentsPerMonth > 0) ? (Model.AppointmentsCount * 100 / Model.MaxAppointmentsPerMonth) : 0;
+                    }
+                    <div class="progress" style="height: 10px;">
+                        <div class="progress-bar bg-success" role="progressbar" style="width: @aptPercentage%;"></div>
+                    </div>
+                </div>
+
+                <div class="alert alert-info border-0 d-flex align-items-center gap-2 mb-0">
+                    <i class="bi bi-info-circle-fill fs-5"></i>
+                    <div>Need more doctor seats or custom EHR integrations? Contact MediCare SaaS Platform Administrator.</div>
+                </div>
+            </div>
+
+            <!-- Clinic Profile Card -->
+            <div class="card-modern p-4 p-md-5">
+                <h4 class="fw-bold mb-3">Clinic Organization Profile</h4>
+                <div class="row g-3">
+                    <div class="col-sm-6">
+                        <label class="small text-muted fw-semibold">Clinic Legal Name</label>
+                        <p class="fw-bold mb-0">@Model?.Name</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="small text-muted fw-semibold">Subdomain Slug</label>
+                        <p class="fw-bold font-monospace text-primary mb-0">@(Model?.Slug).medicare.app</p>
+
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="small text-muted fw-semibold">Official Contact Email</label>
+                        <p class="fw-bold mb-0">@Model?.Email</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <label class="small text-muted fw-semibold">Official Phone Number</label>
+                        <p class="fw-bold mb-0">@Model?.Phone</p>
+                    </div>
+                    <div class="col-12">
+                        <label class="small text-muted fw-semibold">Facility Address</label>
+                        <p class="fw-bold mb-0">@Model?.Address</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

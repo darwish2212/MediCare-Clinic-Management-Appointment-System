@@ -1,0 +1,198 @@
+@model MediCare.Core.DTOs.DashboardStatsDto
+@using MediCare.Core.DTOs
+@{
+    ViewData["Title"] = "Clinic Management Dashboard";
+    var clinic = ViewBag.ClinicInfo as TenantDto;
+}
+
+<div class="container py-4">
+    <!-- Header with Clinic Info & Quick Actions -->
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-3">
+        <div>
+            <div class="d-flex align-items-center gap-2">
+                <span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-3 py-1 rounded-pill small">
+                    <i class="bi bi-building"></i> @(clinic?.Name ?? "Medical Center")
+                </span>
+                @if (clinic != null)
+                {
+                    <span class="badge bg-success bg-opacity-10 text-success small">@clinic.SubscriptionPlan Plan</span>
+                }
+            </div>
+            <h2 class="fw-bold mt-1 mb-0">Clinic Operations & Practice Overview</h2>
+        </div>
+        <div class="d-flex gap-2">
+            <a asp-action="Doctors" class="btn btn-outline-primary">
+                <i class="bi bi-people me-1"></i> Doctors
+            </a>
+            <a asp-action="Appointments" class="btn btn-primary-gradient">
+                <i class="bi bi-calendar-check me-1"></i> Appointments
+            </a>
+            <a asp-action="ExportAppointments" class="btn btn-secondary-modern" title="Export CSV Report">
+                <i class="bi bi-download"></i>
+            </a>
+        </div>
+    </div>
+
+    <!-- 4 KPI Cards -->
+    <div class="row g-3 mb-4">
+        <div class="col-sm-6 col-lg-3">
+            <div class="card-stat bg-gradient-blue shadow-sm">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="small opacity-75 fw-semibold">Consultation Revenue</span>
+                        <h2 class="fw-bold mb-0 mt-1">$@Model.TotalRevenue.ToString("N0")</h2>
+                        <small class="opacity-75">This Month: $@Model.ThisMonthRevenue.ToString("N0")</small>
+                    </div>
+                    <div class="stat-icon bg-white bg-opacity-20">
+                        <i class="bi bi-cash-stack fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="card-stat bg-gradient-emerald shadow-sm">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="small opacity-75 fw-semibold">Total Appointments</span>
+                        <h2 class="fw-bold mb-0 mt-1">@Model.TotalAppointments</h2>
+                        <small class="opacity-75"><i class="bi bi-check2-all"></i> @Model.CompletedAppointments Completed</small>
+                    </div>
+                    <div class="stat-icon bg-white bg-opacity-20">
+                        <i class="bi bi-calendar-event fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="card-stat bg-gradient-amber shadow-sm">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="small opacity-75 fw-semibold">Pending Review</span>
+                        <h2 class="fw-bold mb-0 mt-1">@Model.PendingAppointments</h2>
+                        <small class="opacity-75"><i class="bi bi-hourglass-split"></i> Awaiting confirmation</small>
+                    </div>
+                    <div class="stat-icon bg-white bg-opacity-20">
+                        <i class="bi bi-clock-history fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-sm-6 col-lg-3">
+            <div class="card-stat bg-gradient-purple shadow-sm">
+                <div class="d-flex justify-content-between align-items-center">
+                    <div>
+                        <span class="small opacity-75 fw-semibold">Clinic Doctors & Staff</span>
+                        <h2 class="fw-bold mb-0 mt-1">@Model.TotalDoctors</h2>
+                        <small class="opacity-75"><i class="bi bi-people"></i> @Model.TotalPatients Patients registered</small>
+                    </div>
+                    <div class="stat-icon bg-white bg-opacity-20">
+                        <i class="bi bi-hospital fs-3"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Monthly Trend & Top Specializations -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-8">
+            <div class="card-modern p-4 h-100 shadow-sm border-0">
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <h5 class="fw-bold mb-0"><i class="bi bi-graph-up text-primary me-2"></i> Monthly Practice Volume</h5>
+                    <span class="badge bg-light text-muted border">Last 6 Months</span>
+                </div>
+                <div class="row g-2 text-center">
+                    @foreach (var m in Model.MonthlyAppointments)
+                    {
+                        <div class="col-2">
+                            <div class="p-3 rounded-3 bg-light border">
+                                <small class="text-muted d-block text-truncate fw-semibold">@m.MonthName</small>
+                                <h4 class="fw-bold my-1 text-primary">@m.AppointmentCount</h4>
+                                <small class="text-success fw-bold d-block">$@m.Revenue.ToString("N0")</small>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card-modern p-4 h-100 shadow-sm border-0">
+                <h5 class="fw-bold mb-3"><i class="bi bi-pie-chart text-info me-2"></i> Top Specializations</h5>
+                <ul class="list-group list-group-flush">
+                    @foreach (var spec in Model.TopSpecializations)
+                    {
+                        <li class="list-group-item d-flex justify-content-between align-items-center px-0 py-2 border-0">
+                            <div>
+                                <span class="fw-semibold">@spec.SpecializationName</span><br />
+                                <small class="text-muted">@spec.DoctorCount Physicians</small>
+                            </div>
+                            <span class="badge bg-primary bg-opacity-10 text-primary rounded-pill">
+                                @spec.AppointmentCount visits
+                            </span>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Appointments Table -->
+    <div class="card-modern shadow-sm border-0">
+        <div class="card-header bg-white py-3 d-flex justify-content-between align-items-center border-bottom">
+            <h5 class="fw-bold mb-0"><i class="bi bi-clock-history text-primary me-2"></i> Recent Clinic Consultations</h5>
+            <a asp-action="Appointments" class="text-primary small fw-semibold text-decoration-none">View All <i class="bi bi-chevron-right small"></i></a>
+        </div>
+        <div class="table-responsive">
+            <table class="table-modern">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Patient Name</th>
+                        <th>Doctor</th>
+                        <th>Specialization</th>
+                        <th>Date & Time</th>
+                        <th>Fee</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var a in Model.RecentAppointments)
+                    {
+                        <tr>
+                            <td class="fw-bold">#@a.Id</td>
+                            <td>
+                                <div class="fw-semibold">@a.PatientName</div>
+                            </td>
+                            <td>@a.DoctorName</td>
+                            <td><span class="badge bg-light text-dark border">@a.Specialization</span></td>
+                            <td>@a.DateTime.ToString("MMM dd, yyyy - hh:mm tt")</td>
+                            <td class="fw-bold text-success">$@a.Fee.ToString("N2")</td>
+                            <td>
+                                @if (a.Status == "Pending")
+                                {
+                                    <span class="badge-status-pending">Pending</span>
+                                }
+                                else if (a.Status == "Confirmed")
+                                {
+                                    <span class="badge-status-confirmed">Confirmed</span>
+                                }
+                                else if (a.Status == "Completed")
+                                {
+                                    <span class="badge-status-completed">Completed</span>
+                                }
+                                else
+                                {
+                                    <span class="badge-status-cancelled">@a.Status</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

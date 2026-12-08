@@ -1,0 +1,126 @@
+@model MediCare.Core.DTOs.PrescriptionDto
+@{
+    ViewData["Title"] = $"Prescription #{Model.Id}";
+}
+
+<div class="container py-4">
+    <!-- Non-print action bar -->
+    <div class="d-flex justify-content-between align-items-center mb-4 d-print-none">
+        <a asp-action="Prescriptions" class="btn btn-secondary-modern">
+            <i class="bi bi-arrow-left me-1"></i> Back to Prescriptions
+        </a>
+        <button onclick="window.print()" class="btn btn-primary-gradient px-4">
+            <i class="bi bi-printer me-1"></i> Print / Save as PDF
+        </button>
+    </div>
+
+    <!-- Official Medical Prescription Pad -->
+    <div class="rx-paper mx-auto" style="max-width: 800px;">
+        <!-- Clinic & Doctor Header -->
+        <div class="d-flex justify-content-between align-items-start border-bottom pb-4 mb-4">
+            <div>
+                <h3 class="fw-bold mb-1 text-primary"><i class="bi bi-hospital"></i> MediCare Medical Center</h3>
+                <h5 class="fw-bold text-dark mb-0">Dr. @Model.DoctorName</h5>
+                <span class="text-muted small">Consultant of @Model.DoctorSpecialization</span>
+            </div>
+            <div class="text-end">
+                <span class="badge bg-light text-dark border font-monospace px-3 py-2 fs-6">Rx No. #@Model.Id</span>
+                <div class="text-muted small mt-1">Date: @Model.PrescriptionDate.ToString("MMMM dd, yyyy")</div>
+            </div>
+        </div>
+
+        <!-- Patient Demographics Bar -->
+        <div class="row g-2 p-3 bg-light rounded-3 border mb-4 small">
+            <div class="col-sm-4">
+                <span class="text-muted">Patient Name:</span>
+                <strong class="d-block text-dark fs-6">@Model.PatientName</strong>
+            </div>
+            <div class="col-sm-4">
+                <span class="text-muted">Blood Group:</span>
+                <strong class="d-block text-danger fs-6">@(Model.PatientBloodGroup ?? "N/A")</strong>
+            </div>
+            <div class="col-sm-4">
+                <span class="text-muted">Emergency Contact:</span>
+                <strong class="d-block text-dark">@(Model.PatientEmergencyContact ?? "None")</strong>
+            </div>
+        </div>
+
+        <!-- The Classic Rx Symbol -->
+        <div class="rx-stamp mb-3">
+            &#8478;
+        </div>
+
+        <!-- Prescribed Items Table -->
+        <div class="table-responsive mb-4">
+            <table class="table table-bordered border-secondary align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th style="width: 5%;">#</th>
+                        <th style="width: 40%;">Medication / Drug Name</th>
+                        <th style="width: 20%;">Dosage</th>
+                        <th style="width: 25%;">Frequency / Timing</th>
+                        <th style="width: 10%;">Duration</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @{ int idx = 1; }
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td class="text-center fw-bold">@(idx++)</td>
+                            <td class="fw-bold text-primary">@item.MedicineName</td>
+                            <td>@item.Dosage</td>
+                            <td>@item.Frequency</td>
+                            <td>@item.DurationDays days</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Special Instructions -->
+        @if (!string.IsNullOrWhiteSpace(Model.Instructions))
+        {
+            <div class="mb-5 p-3 rounded-3 border-start border-4 border-primary bg-light">
+                <h6 class="fw-bold mb-1 text-primary">Physician's Dispensing Instructions:</h6>
+                <p class="small text-muted mb-0">@Model.Instructions</p>
+            </div>
+        }
+
+        <!-- Signature Block -->
+        <div class="row pt-5 mt-4 border-top">
+            <div class="col-6">
+                <small class="text-muted d-block">Official Verification Stamp:</small>
+                <div class="border rounded-2 p-3 mt-1 d-inline-block text-center text-muted" style="width: 140px; height: 70px; border-style: dashed !important;">
+                    <small>VALIDATED EHR</small>
+                </div>
+            </div>
+            <div class="col-6 text-end">
+                <small class="text-muted d-block">Attending Physician Signature:</small>
+                <div class="fw-bold text-dark mt-3" style="font-family: cursive; font-size: 1.4rem;">
+                    Dr. @Model.DoctorName
+                </div>
+                <small class="text-muted border-top border-dark pt-1 d-inline-block" style="width: 200px;">
+                    License Verified
+                </small>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    @@media print {
+        header, footer, .demo-quickbar, .d-print-none {
+            display: none !important;
+        }
+        body {
+            background: white !important;
+        }
+        .rx-paper {
+            border: none !important;
+            box-shadow: none !important;
+            padding: 0 !important;
+            max-width: 100% !important;
+        }
+    }
+</style>

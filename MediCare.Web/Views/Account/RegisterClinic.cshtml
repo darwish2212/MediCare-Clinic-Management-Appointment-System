@@ -1,0 +1,102 @@
+@model MediCare.Web.Models.RegisterClinicViewModel
+@{
+    ViewData["Title"] = "Register Clinic (SaaS Onboarding)";
+}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card-modern p-4 p-md-5 shadow-lg border-0">
+                <div class="text-center mb-4">
+                    <span class="badge bg-primary px-3 py-1 rounded-pill small mb-2">14-DAY RISK-FREE TRIAL</span>
+                    <h2 class="fw-bold">Launch Your Clinic on MediCare SaaS</h2>
+                    <p class="text-muted">Instant multi-tenant setup with dedicated subdomain, staff management, and scheduling</p>
+                </div>
+
+                <form asp-action="RegisterClinic" method="post">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                    <h5 class="fw-bold text-primary mb-3 border-bottom pb-2">
+                        <i class="bi bi-hospital me-2"></i> 1. Clinic Information
+                    </h5>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label asp-for="ClinicName" class="form-label fw-semibold small text-muted">Clinic / Organization Name</label>
+                            <input asp-for="ClinicName" class="form-control" placeholder="e.g. Al-Safwa Specialized Center" />
+                            <span asp-validation-for="ClinicName" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Slug" class="form-label fw-semibold small text-muted">Subdomain Slug</label>
+                            <div class="input-group">
+                                <input asp-for="Slug" class="form-control" placeholder="alsafwa" />
+                                <span class="input-group-text bg-light text-muted small">.medicare.app</span>
+                            </div>
+                            <span asp-validation-for="Slug" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ClinicEmail" class="form-label fw-semibold small text-muted">Official Clinic Email</label>
+                            <input asp-for="ClinicEmail" class="form-control" placeholder="contact@clinic.com" />
+                            <span asp-validation-for="ClinicEmail" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="ClinicPhone" class="form-label fw-semibold small text-muted">Phone Number</label>
+                            <input asp-for="ClinicPhone" class="form-control" placeholder="+20 100 123 4567" />
+                            <span asp-validation-for="ClinicPhone" class="text-danger small"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="ClinicAddress" class="form-label fw-semibold small text-muted">Address & City</label>
+                            <input asp-for="ClinicAddress" class="form-control" placeholder="e.g. 10 Road 9, Maadi, Cairo" />
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="SubscriptionPlan" class="form-label fw-semibold small text-muted">Select SaaS Tier</label>
+                            <select asp-for="SubscriptionPlan" class="form-select">
+                                <option value="Starter">Starter ($29/mo - 5 Doctors, 250 visits)</option>
+                                <option value="Professional" selected>Professional ($99/mo - 15 Doctors, 1,000 visits)</option>
+                                <option value="Enterprise">Enterprise ($299/mo - 50+ Doctors, 5,000 visits)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <h5 class="fw-bold text-primary mb-3 border-bottom pb-2">
+                        <i class="bi bi-person-gear me-2"></i> 2. Administrator Account
+                    </h5>
+
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-6">
+                            <label asp-for="AdminFullName" class="form-label fw-semibold small text-muted">Administrator Full Name</label>
+                            <input asp-for="AdminFullName" class="form-control" placeholder="e.g. Dr. Hisham Farouk" />
+                            <span asp-validation-for="AdminFullName" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="AdminEmail" class="form-label fw-semibold small text-muted">Admin Login Email</label>
+                            <input asp-for="AdminEmail" class="form-control" placeholder="admin@clinic.com" />
+                            <span asp-validation-for="AdminEmail" class="text-danger small"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="AdminPassword" class="form-label fw-semibold small text-muted">Admin Password</label>
+                            <input asp-for="AdminPassword" class="form-control" placeholder="••••••••" />
+                            <span asp-validation-for="AdminPassword" class="text-danger small"></span>
+                        </div>
+                    </div>
+
+                    <div class="form-check mb-4">
+                        <input class="form-check-input" type="checkbox" id="termsCheck" required checked />
+                        <label class="form-check-label small text-muted" for="termsCheck">
+                            I agree to the <a href="#" class="text-decoration-none">SaaS Subscription Terms</a> and acknowledge the 14-day free trial.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary-gradient btn-lg w-100 py-3 fw-bold">
+                        <i class="bi bi-rocket-takeoff me-2"></i> Create Clinic & Start Free Trial
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

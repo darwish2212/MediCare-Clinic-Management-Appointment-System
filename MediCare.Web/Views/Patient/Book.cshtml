@@ -1,0 +1,208 @@
+@model MediCare.Web.Models.BookAppointmentViewModel
+@{
+    ViewData["Title"] = "Book Appointment";
+}
+
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            <div class="card-modern p-4 p-md-5 shadow-sm border-0">
+                <div class="d-flex justify-content-between align-items-center mb-4 border-bottom pb-3">
+                    <div>
+                        <span class="badge bg-primary bg-opacity-10 text-primary fw-bold px-3 py-1 rounded-pill small">Instant Booking</span>
+                        <h3 class="fw-bold mt-1 mb-0">Book Doctor Consultation</h3>
+                    </div>
+                    <a asp-action="Dashboard" class="btn btn-secondary-modern">
+                        <i class="bi bi-arrow-left me-1"></i> Dashboard
+                    </a>
+                </div>
+
+                <form asp-action="Book" method="post" id="bookingForm">
+                    @Html.AntiForgeryToken()
+                    <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                    <div class="row g-3 mb-4">
+                        <!-- Step 1: Filter by Clinic (Tenant) -->
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold text-muted">1. Select Medical Center / Clinic</label>
+                            <select id="clinicSelect" class="form-select">
+                                <option value="">-- All Clinics --</option>
+                                @foreach (var c in Model.ActiveClinics)
+                                {
+                                    <option value="@c.Id" selected="@(Model.TenantId == c.Id)">@c.Name (@c.SubscriptionPlan Plan)</option>
+                                }
+                            </select>
+                        </div>
+
+                        <!-- Step 2: Filter by Specialization -->
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold text-muted">2. Select Specialization</label>
+                            <select id="specSelect" class="form-select">
+                                <option value="">-- All Specializations --</option>
+                                @foreach (var s in Model.Specializations)
+                                {
+                                    <option value="@s.Id" selected="@(Model.SpecializationId == s.Id)">@s.Name</option>
+                                }
+                            </select>
+                        </div>
+
+                        <!-- Step 3: Choose Doctor -->
+                        <div class="col-12">
+                            <label asp-for="DoctorId" class="form-label small fw-semibold text-muted">3. Choose Doctor *</label>
+                            <select asp-for="DoctorId" id="doctorSelect" class="form-select form-select-lg" required>
+                                @foreach (var d in Model.AvailableDoctors)
+                                {
+                                    <option value="@d.Id" data-fee="@d.ConsultationFee" data-spec="@d.Specialization?.Name" selected="@(Model.DoctorId == d.Id)">
+                                        Dr. @d.ApplicationUser?.FullName — @d.Specialization?.Name ($@d.ConsultationFee.ToString("N0") consultation fee | @d.ExperienceYears yrs exp)
+                                    </option>
+                                }
+                            </select>
+                            <span asp-validation-for="DoctorId" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Step 4: Pick Date -->
+                        <div class="col-md-6">
+                            <label asp-for="AppointmentDate" class="form-label small fw-semibold text-muted">4. Consultation Date *</label>
+                            <input asp-for="AppointmentDate" id="appointmentDate" type="date" class="form-control"
+                                   min="@DateTime.Today.ToString("yyyy-MM-dd")" required />
+                            <span asp-validation-for="AppointmentDate" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Step 5: Time Slots Picker -->
+                        <div class="col-12">
+                            <label class="form-label small fw-semibold text-muted">5. Available Time Slots *</label>
+                            <input type="hidden" asp-for="SelectedTimeSlot" id="selectedTimeSlotInput" required />
+                            
+                            <div id="slotsLoading" class="text-muted small py-2 d-none">
+                                <span class="spinner-border spinner-border-sm text-primary me-2"></span> Checking doctor schedule and conflicting slots...
+                            </div>
+                            
+                            <div id="slotsContainer" class="p-3 rounded-3 bg-light border min-vh-20">
+                                <p class="text-muted small mb-0" id="slotsPlaceholder">Select a doctor and date to view real-time available appointment slots.</p>
+                                <div id="slotsList" class="d-flex flex-wrap gap-2"></div>
+                            </div>
+                            <span asp-validation-for="SelectedTimeSlot" class="text-danger small"></span>
+                        </div>
+
+                        <!-- Step 6: Patient Notes -->
+                        <div class="col-12">
+                            <label asp-for="Notes" class="form-label small fw-semibold text-muted">Reason for Visit / Symptoms Description (Optional)</label>
+                            <textarea asp-for="Notes" rows="3" class="form-control" placeholder="Briefly describe what you'd like to consult the physician about..."></textarea>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                        <a asp-action="Dashboard" class="btn btn-secondary-modern">Cancel</a>
+                        <button type="submit" class="btn btn-primary-gradient btn-lg px-4" id="btnSubmitBooking">
+                            <i class="bi bi-calendar-check me-2"></i> Confirm & Book Appointment
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const doctorSelect = document.getElementById('doctorSelect');
+        const appointmentDate = document.getElementById('appointmentDate');
+        const clinicSelect = document.getElementById('clinicSelect');
+        const specSelect = document.getElementById('specSelect');
+        const slotsLoading = document.getElementById('slotsLoading');
+        const slotsPlaceholder = document.getElementById('slotsPlaceholder');
+        const slotsList = document.getElementById('slotsList');
+        const selectedSlotInput = document.getElementById('selectedTimeSlotInput');
+
+        // Filter doctors by clinic or specialization
+        function filterDoctors() {
+            const specId = specSelect.value;
+            const tenantId = clinicSelect.value;
+
+            let url = `/api/v1/doctors-by-spec?`;
+            if (specId) url += `specializationId=${specId}&`;
+            if (tenantId) url += `tenantId=${tenantId}&`;
+
+            fetch(url)
+                .then(r => r.json())
+                .then(doctors => {
+                    doctorSelect.innerHTML = '';
+                    if (doctors.length === 0) {
+                        doctorSelect.innerHTML = '<option value="">No doctors available for this selection</option>';
+                        slotsList.innerHTML = '';
+                        slotsPlaceholder.classList.remove('d-none');
+                        slotsPlaceholder.innerText = 'No physicians found for selected clinic/specialization.';
+                        return;
+                    }
+                    doctors.forEach((d, idx) => {
+                        const opt = document.createElement('option');
+                        opt.value = d.id;
+                        opt.innerText = `Dr. ${d.name} — ${d.specialization} ($${d.fee} | ${d.experience} yrs exp)`;
+                        if (idx === 0) opt.selected = true;
+                        doctorSelect.appendChild(opt);
+                    });
+                    loadSlots();
+                });
+        }
+
+        clinicSelect.addEventListener('change', filterDoctors);
+        specSelect.addEventListener('change', filterDoctors);
+        doctorSelect.addEventListener('change', loadSlots);
+        appointmentDate.addEventListener('change', loadSlots);
+
+        function loadSlots() {
+            const docId = doctorSelect.value;
+            const date = appointmentDate.value;
+
+            if (!docId || !date) {
+                slotsList.innerHTML = '';
+                slotsPlaceholder.classList.remove('d-none');
+                return;
+            }
+
+            slotsLoading.classList.remove('d-none');
+            slotsPlaceholder.classList.add('d-none');
+            slotsList.innerHTML = '';
+            selectedSlotInput.value = '';
+
+            fetch(`/api/v1/available-slots?doctorId=${docId}&date=${date}`)
+                .then(r => r.json())
+                .then(slots => {
+                    slotsLoading.classList.add('d-none');
+                    if (!slots || slots.length === 0) {
+                        slotsPlaceholder.classList.remove('d-none');
+                        slotsPlaceholder.innerText = 'The doctor does not have working hours on this day. Please pick another date.';
+                        return;
+                    }
+
+                    slots.forEach(slot => {
+                        const pill = document.createElement('div');
+                        pill.className = `slot-pill ${slot.isAvailable ? '' : 'disabled'}`;
+                        pill.innerText = slot.formattedTime;
+                        pill.title = slot.reason || 'Click to select';
+
+                        if (slot.isAvailable) {
+                            pill.addEventListener('click', function () {
+                                document.querySelectorAll('.slot-pill').forEach(p => p.classList.remove('active'));
+                                pill.classList.add('active');
+                                selectedSlotInput.value = slot.formattedTime;
+                            });
+                        }
+
+                        slotsList.appendChild(pill);
+                    });
+                })
+                .catch(err => {
+                    slotsLoading.classList.add('d-none');
+                    slotsPlaceholder.classList.remove('d-none');
+                    slotsPlaceholder.innerText = 'Error loading slots: ' + err.message;
+                });
+        }
+
+        // Trigger on load
+        if (doctorSelect.value && appointmentDate.value) {
+            loadSlots();
+        }
+    </script>
+}

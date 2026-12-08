@@ -1,0 +1,65 @@
+@model IEnumerable<MediCare.Core.DTOs.PrescriptionDto>
+@{
+    ViewData["Title"] = "Issued Prescriptions";
+}
+
+<div class="container py-4">
+    <div class="mb-4">
+        <h3 class="fw-bold mb-0">Issued Prescriptions</h3>
+        <p class="text-muted small">History of digital prescriptions created for your patients</p>
+    </div>
+
+    <div class="card-modern shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table-modern">
+                <thead>
+                    <tr>
+                        <th>Rx #</th>
+                        <th>Patient Name</th>
+                        <th>Prescription Date</th>
+                        <th>Prescribed Medicines</th>
+                        <th>Instructions</th>
+                        <th class="text-end">Record</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">
+                                No prescriptions issued yet.
+                            </td>
+                        </tr>
+                    }
+                    @foreach (var p in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold text-success">Rx-#@p.Id</td>
+                            <td>
+                                <div class="fw-bold">@p.PatientName</div>
+                                <small class="text-muted">Blood Group: @(p.PatientBloodGroup ?? "N/A")</small>
+                            </td>
+                            <td>@p.PrescriptionDate.ToString("MMM dd, yyyy")</td>
+                            <td>
+                                <ul class="list-unstyled mb-0 small">
+                                    @foreach (var item in p.Items)
+                                    {
+                                        <li><strong>@item.MedicineName</strong> - @item.Dosage (@item.Frequency, @item.DurationDays d)</li>
+                                    }
+                                </ul>
+                            </td>
+                            <td>
+                                <small class="text-muted">@p.Instructions</small>
+                            </td>
+                            <td class="text-end">
+                                <a asp-action="Consultation" asp-route-id="@p.MedicalRecordId" class="btn btn-sm btn-outline-primary">
+                                    <i class="bi bi-eye"></i> View Record
+                                </a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

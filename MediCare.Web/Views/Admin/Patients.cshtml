@@ -1,0 +1,66 @@
+@model IEnumerable<MediCare.Core.Entities.Patient>
+@{
+    ViewData["Title"] = "Clinic Patients";
+}
+
+<div class="container py-4">
+    <div class="mb-4">
+        <h3 class="fw-bold mb-0">Clinic Patients Directory</h3>
+        <p class="text-muted small">Registered patient profiles, blood groups, allergies, and appointment histories</p>
+    </div>
+
+    <div class="card-modern shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table-modern">
+                <thead>
+                    <tr>
+                        <th>Patient Name</th>
+                        <th>Contact</th>
+                        <th>Blood Group</th>
+                        <th>Known Allergies</th>
+                        <th>Emergency Contact</th>
+                        <th>Visits Count</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var p in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="rounded-circle bg-success bg-opacity-10 text-success d-flex align-items-center justify-content-center fw-bold" style="width: 38px; height: 38px;">
+                                        @(p.ApplicationUser?.FullName?.FirstOrDefault() ?? 'P')
+                                    </div>
+                                    <div>
+                                        <div class="fw-bold">@p.ApplicationUser?.FullName</div>
+                                        <small class="text-muted">Registered: @p.ApplicationUser?.CreatedAt.ToString("MMM yyyy")</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div><i class="bi bi-envelope text-muted"></i> @p.ApplicationUser?.Email</div>
+                                <small class="text-muted"><i class="bi bi-telephone"></i> @(p.ApplicationUser?.PhoneNumber ?? "N/A")</small>
+                            </td>
+                            <td>
+                                <span class="badge bg-danger bg-opacity-10 text-danger fw-bold">
+                                    @(p.BloodGroup ?? "Not set")
+                                </span>
+                            </td>
+                            <td>
+                                <small class="text-muted">@(p.Allergies ?? "None recorded")</small>
+                            </td>
+                            <td>
+                                <small class="text-muted">@(p.EmergencyContact ?? "None")</small>
+                            </td>
+                            <td>
+                                <span class="badge bg-primary bg-opacity-10 text-primary">
+                                    @(p.Appointments?.Count ?? 0) Appointments
+                                </span>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

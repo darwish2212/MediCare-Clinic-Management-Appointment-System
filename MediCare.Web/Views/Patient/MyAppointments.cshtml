@@ -1,0 +1,106 @@
+@model IEnumerable<MediCare.Core.DTOs.AppointmentDto>
+@using MediCare.Core.Enums
+@{
+    ViewData["Title"] = "My Appointments";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-0">My Doctor Visits</h3>
+            <p class="text-muted small">Overview of all your upcoming and past medical consultations</p>
+        </div>
+        <a asp-action="Book" class="btn btn-primary-gradient">
+            <i class="bi bi-calendar-plus me-1"></i> Book New Consultation
+        </a>
+    </div>
+
+    <div class="card-modern shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table-modern">
+                <thead>
+                    <tr>
+                        <th>Date & Time</th>
+                        <th>Doctor</th>
+                        <th>Specialization</th>
+                        <th>Fee</th>
+                        <th>Status</th>
+                        <th>Notes</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (!Model.Any())
+                    {
+                        <tr>
+                            <td colspan="7" class="text-center py-5 text-muted">
+                                <i class="bi bi-calendar-x display-5 text-secondary d-block mb-2"></i>
+                                You have no booked appointments yet.
+                            </td>
+                        </tr>
+                    }
+                    @foreach (var a in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="fw-bold">@a.AppointmentDateTime.ToString("dddd, MMM dd, yyyy")</div>
+                                <small class="text-muted"><i class="bi bi-clock me-1"></i> @a.AppointmentDateTime.ToString("hh:mm tt")</small>
+                            </td>
+                            <td>
+                                <div class="fw-bold">Dr. @a.DoctorName</div>
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-primary border">@a.SpecializationName</span>
+                            </td>
+                            <td>
+                                <span class="fw-bold text-success">$@a.Fee.ToString("N2")</span>
+                            </td>
+                            <td>
+                                @if (a.Status == AppointmentStatus.Pending)
+                                {
+                                    <span class="badge-status-pending">Pending</span>
+                                }
+                                else if (a.Status == AppointmentStatus.Confirmed)
+                                {
+                                    <span class="badge-status-confirmed">Confirmed</span>
+                                }
+                                else if (a.Status == AppointmentStatus.Completed)
+                                {
+                                    <span class="badge-status-completed">Completed</span>
+                                }
+                                else
+                                {
+                                    <span class="badge-status-cancelled">@a.Status</span>
+                                }
+                            </td>
+                            <td>
+                                <small class="text-muted text-truncate d-inline-block" style="max-width: 150px;">
+                                    @(a.Notes ?? "-")
+                                </small>
+                            </td>
+                            <td class="text-end">
+                                @if (a.Status == AppointmentStatus.Pending)
+                                {
+                                    <form asp-action="CancelAppointment" method="post" class="d-inline" onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@a.Id" />
+                                        <input type="hidden" name="reason" value="Cancelled by patient" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-x-circle me-1"></i> Cancel
+                                        </button>
+                                    </form>
+                                }
+                                @if (a.HasMedicalRecord)
+                                {
+                                    <a asp-action="MedicalRecords" class="btn btn-sm btn-outline-success ms-1">
+                                        <i class="bi bi-journal-medical me-1"></i> View Record
+                                    </a>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

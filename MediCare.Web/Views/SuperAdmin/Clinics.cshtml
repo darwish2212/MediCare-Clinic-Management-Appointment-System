@@ -1,0 +1,109 @@
+@model IEnumerable<MediCare.Core.DTOs.TenantDto>
+@{
+    ViewData["Title"] = "Manage SaaS Clinics";
+}
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-0">Clinic & Tenant Management</h3>
+            <p class="text-muted small">Configure subscriptions, quotas, and access control for all healthcare tenants</p>
+        </div>
+        <a asp-action="CreateClinic" class="btn btn-primary-gradient">
+            <i class="bi bi-plus-lg me-1"></i> Register New Clinic
+        </a>
+    </div>
+
+    <div class="card-modern shadow-sm border-0">
+        <div class="table-responsive">
+            <table class="table-modern">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Clinic Details</th>
+                        <th>Subdomain</th>
+                        <th>Plan & Quotas</th>
+                        <th>Status</th>
+                        <th>Expires At</th>
+                        <th class="text-end">Manage</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var c in Model)
+                    {
+                        <tr>
+                            <td class="fw-bold">#@c.Id</td>
+                            <td>
+                                <div class="fw-bold">@c.Name</div>
+                                <small class="text-muted"><i class="bi bi-geo-alt"></i> @(c.Address ?? "N/A") | <i class="bi bi-telephone"></i> @c.Phone</small>
+                            </td>
+                            <td>
+                                <span class="badge bg-light text-primary font-monospace border">@(c.Slug).medicare.app</span>
+
+                            </td>
+                            <td>
+                                <div><span class="badge bg-primary">@c.SubscriptionPlan</span></div>
+                                <small class="text-muted">Doctors: <strong>@c.DoctorsCount / @c.MaxDoctors</strong></small><br />
+                                <small class="text-muted">Visits: <strong>@c.AppointmentsCount / @c.MaxAppointmentsPerMonth</strong></small>
+                            </td>
+                            <td>
+                                @if (c.IsActive)
+                                {
+                                    <span class="badge bg-success bg-opacity-10 text-success"><i class="bi bi-check-circle"></i> Active</span>
+                                }
+                                else
+                                {
+                                    <span class="badge bg-danger bg-opacity-10 text-danger"><i class="bi bi-x-circle"></i> Suspended</span>
+                                }
+                            </td>
+                            <td>
+                                <small class="text-muted">@(c.SubscriptionExpiresAt?.ToString("MMM dd, yyyy") ?? "Lifetime")</small>
+                            </td>
+                            <td class="text-end">
+                                <div class="btn-group">
+                                    <button type="button" class="btn btn-sm btn-outline-secondary dropdown-toggle" data-bs-toggle="dropdown">
+                                        Action
+                                    </button>
+                                    <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+                                        <li>
+                                            <form asp-action="SwitchTenantContext" method="post" class="px-2">
+                                                <input type="hidden" name="tenantId" value="@c.Id" />
+                                                <button type="submit" class="dropdown-item text-primary"><i class="bi bi-box-arrow-in-right me-2"></i> Enter Clinic Context</button>
+                                            </form>
+                                        </li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li>
+                                            <form asp-action="UpdateSubscription" method="post" class="px-2">
+                                                <input type="hidden" name="id" value="@c.Id" />
+                                                <input type="hidden" name="plan" value="Professional" />
+                                                <input type="hidden" name="status" value="Active" />
+                                                <button type="submit" class="dropdown-item"><i class="bi bi-arrow-up-circle me-2 text-info"></i> Set to Pro ($99)</button>
+                                            </form>
+                                        </li>
+                                        <li>
+                                            <form asp-action="UpdateSubscription" method="post" class="px-2">
+                                                <input type="hidden" name="id" value="@c.Id" />
+                                                <input type="hidden" name="plan" value="Enterprise" />
+                                                <input type="hidden" name="status" value="Active" />
+                                                <button type="submit" class="dropdown-item"><i class="bi bi-star me-2 text-warning"></i> Set to Enterprise ($299)</button>
+                                            </form>
+                                        </li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li>
+                                            <form asp-action="ToggleClinicStatus" asp-route-id="@c.Id" method="post" class="px-2">
+                                                <button type="submit" class="dropdown-item @(c.IsActive ? "text-danger" : "text-success")">
+                                                    <i class="bi @(c.IsActive ? "bi-pause-circle" : "bi-play-circle") me-2"></i>
+                                                    @(c.IsActive ? "Suspend Clinic" : "Activate Clinic")
+                                                </button>
+                                            </form>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
