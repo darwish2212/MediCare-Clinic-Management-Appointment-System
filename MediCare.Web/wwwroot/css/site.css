@@ -59,6 +59,13 @@ main {
   gap: 0.5rem;
 }
 
+/* Reset the inherited transparent text fill on the SaaS badge. */
+.navbar-brand .badge {
+  -webkit-text-fill-color: #fff;
+  letter-spacing: 0;
+  font-size: 0.75rem !important;
+}
+
 .navbar-custom .nav-link {
   color: #cbd5e1;
   font-weight: 500;
